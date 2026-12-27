@@ -58,9 +58,9 @@ public static class Paths
         get
         {
             var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            var ukrainian = Path.Combine(documents, "Субтитри UA");
-            // Хто вже має українську папку, у того текст і далі збирається в одному місці.
-            return Texts.Current == "uk" || Directory.Exists(ukrainian) ? ukrainian : Path.Combine(documents, "Subtytry UA");
+            // У кого текст уже збирається в папці з колишньою назвою програми, у того він лишається в одному місці.
+            return new[] { "Субтитри UA", "Subtytry UA" }.Select(name => Path.Combine(documents, name))
+                .FirstOrDefault(Directory.Exists) ?? Path.Combine(documents, Texts.Title);
         }
     }
 }

@@ -31,7 +31,7 @@ public static class Texts
 
     static string P(string uk, string en, string cs) => Current switch { "uk" => uk, "cs" => cs, _ => en };
 
-    public static string Title => P("Субтитри UA", "Subtytry UA", "Subtytry UA");
+    public const string Title = "SubGlobe";
 
     // Вікно субтитрів
     public static string Pause => P("Пауза", "Pause", "Pozastavit");

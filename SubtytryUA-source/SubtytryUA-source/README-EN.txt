@@ -1,4 +1,4 @@
-SUBTYTRY UA
+SUBGLOBE
 Listens to your computer's audio and shows live subtitles in Ukrainian, English
 or Czech on top of other windows.
 
@@ -6,7 +6,7 @@ GETTING STARTED
 1. Run SubtytryUA-Setup.exe. It adds a desktop shortcut and an entry in the list
    of installed apps. The app is not digitally signed, so Windows may show a
    SmartScreen warning. To continue, choose "More info", then "Run anyway".
-2. Open "Subtytry UA" from the shortcut and click "Download". The models (up to
+2. Open "SubGlobe" from the shortcut and click "Download". The models (up to
    600 MB) are downloaded once. After that the app works offline.
 3. Play a video or start a call. Yellow text: the phrase is still being spoken
    and the translation may change. White text: the final translation.

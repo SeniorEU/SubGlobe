@@ -1,6 +1,6 @@
 # Microsoft Store: тексти для сторінки програми
 
-Назва: **Subtytry UA** · Категорія: Utilities & tools · Ціна: безкоштовно
+Назва: **SubGlobe** · Категорія: Utilities & tools · Ціна: безкоштовно
 Політика приватності: https://github.com/SeniorEU/SubtytryUA/blob/main/PRIVACY.md
 Сайт і підтримка: https://github.com/SeniorEU/SubtytryUA
 
@@ -10,7 +10,7 @@
 
 After installation the app needs one download of speech and translation models (up to 600 MB). After that it works offline.
 
-Subtytry UA listens to the sound of your computer, recognizes speech and shows live subtitles in Ukrainian, English or Czech on top of other windows. Use it with videos, calls, streams and lectures.
+SubGlobe listens to the sound of your computer, recognizes speech and shows live subtitles in Ukrainian, English or Czech on top of other windows. Use it with videos, calls, streams and lectures.
 
 Speech recognition and translation run on your computer. Audio is never sent anywhere.
 
@@ -32,7 +32,7 @@ The app does not detect the spoken language by itself: choose it in settings. Tr
 
 Після встановлення потрібно один раз завантажити моделі розпізнавання й перекладу (до 600 МБ). Далі програма працює без інтернету.
 
-Subtytry UA слухає звук комп'ютера, розпізнає мовлення і показує субтитри українською, англійською або чеською поверх інших вікон. Підходить для відео, дзвінків, трансляцій і лекцій.
+SubGlobe слухає звук комп'ютера, розпізнає мовлення і показує субтитри українською, англійською або чеською поверх інших вікон. Підходить для відео, дзвінків, трансляцій і лекцій.
 
 Розпізнавання і переклад виконуються на вашому комп'ютері. Звук нікуди не надсилається.
 
@@ -54,7 +54,7 @@ Subtytry UA слухає звук комп'ютера, розпізнає мов
 
 Po instalaci je třeba jednou stáhnout modely pro rozpoznávání řeči a překlad (až 600 MB). Potom aplikace funguje bez internetu.
 
-Subtytry UA poslouchá zvuk počítače, rozpoznává řeč a zobrazuje živé titulky v ukrajinštině, angličtině nebo češtině nad ostatními okny. Hodí se pro videa, hovory, streamy a přednášky.
+SubGlobe poslouchá zvuk počítače, rozpoznává řeč a zobrazuje živé titulky v ukrajinštině, angličtině nebo češtině nad ostatními okny. Hodí se pro videa, hovory, streamy a přednášky.
 
 Rozpoznávání i překlad běží ve vašem počítači. Zvuk se nikam neposílá.
 

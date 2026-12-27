@@ -1,6 +1,6 @@
 # Privacy policy / Політика приватності / Zásady ochrany soukromí
 
-Subtytry UA (Субтитри UA) · 27.12.2026
+SubGlobe (formerly Subtytry UA / Субтитри UA) · 27.12.2026
 
 ## English
 

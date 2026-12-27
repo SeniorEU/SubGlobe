@@ -1,7 +1,7 @@
 # Builds the unsigned MSIX package for Microsoft Store (Microsoft signs it after certification).
 # Name, publisher and publisher display name come from Partner Center: Product identity.
 param(
-    [string]$Name = 'Local.SubtytryUA',
+    [string]$Name = 'Local.SubGlobe',
     [string]$Publisher = 'CN=Local',
     [string]$PublisherName = 'Local build',
     [string]$Dotnet = "$PSScriptRoot\.tools\dotnet\dotnet.exe",
@@ -46,7 +46,7 @@ if ($LASTEXITCODE) { throw 'makepri failed' }
 Copy-Item -Recurse "$pri\Assets" $layout
 
 New-Item -ItemType Directory -Force "$PSScriptRoot\dist" | Out-Null
-$out = "$PSScriptRoot\dist\SubtytryUA-$version-x64.msix"
+$out = "$PSScriptRoot\dist\SubGlobe-$version-x64.msix"
 & "$Kit\makeappx.exe" pack /d $layout /p $out /o
 if ($LASTEXITCODE) { throw 'makeappx failed' }
 Get-Item $out

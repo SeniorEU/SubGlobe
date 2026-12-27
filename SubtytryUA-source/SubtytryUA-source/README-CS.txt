@@ -1,4 +1,4 @@
-SUBTYTRY UA
+SUBGLOBE
 Poslouchá zvuk počítače a zobrazuje živé titulky v ukrajinštině, angličtině nebo
 češtině nad ostatními okny.
 
@@ -7,7 +7,7 @@ ZAČÍNÁME
    nainstalovaných aplikací. Aplikace nemá digitální podpis, proto může systém
    Windows zobrazit varování SmartScreen. Zvolte „Další informace“ a potom
    „Přesto spustit“.
-2. Otevřete „Subtytry UA“ pomocí zástupce a klikněte na „Stáhnout“. Modely (až
+2. Otevřete „SubGlobe“ pomocí zástupce a klikněte na „Stáhnout“. Modely (až
    600 MB) se stahují jen jednou. Potom aplikace funguje bez internetu.
 3. Pusťte video nebo začněte hovor. Žlutý text: věta se ještě vyslovuje a překlad
    se může změnit. Bílý text: konečný překlad.
