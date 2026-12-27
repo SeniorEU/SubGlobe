@@ -1,6 +1,6 @@
 SUBGLOBE
-Poslouchá zvuk počítače a zobrazuje živé titulky v ukrajinštině, angličtině nebo
-češtině nad ostatními okny.
+Poslouchá zvuk počítače a zobrazuje živé titulky v angličtině, češtině nebo
+ukrajinštině nad ostatními okny.
 
 ZAČÍNÁME
 1. Spusťte SubtytryUA-Setup.exe. Vytvoří zástupce na ploše a položku v seznamu

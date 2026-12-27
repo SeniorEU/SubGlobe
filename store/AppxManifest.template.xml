@@ -14,12 +14,12 @@
   </Dependencies>
   <Resources>
     <Resource Language="en-US" />
-    <Resource Language="uk-UA" />
     <Resource Language="cs-CZ" />
+    <Resource Language="uk-UA" />
   </Resources>
   <Applications>
     <Application Id="App" Executable="SubtytryUA.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="SubGlobe" Description="Live subtitles in Ukrainian, English and Czech"
+      <uap:VisualElements DisplayName="SubGlobe" Description="Live subtitles in English, Czech and Ukrainian"
                           BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />

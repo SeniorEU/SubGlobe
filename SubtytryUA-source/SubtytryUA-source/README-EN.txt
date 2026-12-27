@@ -1,6 +1,6 @@
 SUBGLOBE
-Listens to your computer's audio and shows live subtitles in Ukrainian, English
-or Czech on top of other windows.
+Listens to your computer's audio and shows live subtitles in English, Czech
+or Ukrainian on top of other windows.
 
 GETTING STARTED
 1. Run SubtytryUA-Setup.exe. It adds a desktop shortcut and an entry in the list

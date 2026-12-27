@@ -94,7 +94,7 @@ public static class Languages
     ];
 
     /// <summary>Мови, якими можна показувати субтитри.</summary>
-    public static readonly string[] Targets = ["uk", "en", "cs"];
+    public static readonly string[] Targets = ["en", "cs", "uk"];
 
     /// <summary>Ланцюжок моделей: якщо жодна з мов не англійська, переклад іде через неї.</summary>
     public static string[] Chain(string from, string to) =>

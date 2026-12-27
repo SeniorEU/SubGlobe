@@ -2,10 +2,10 @@ using System.Runtime.InteropServices;
 
 namespace SubtytryUA;
 
-/// <summary>Усі написи програми трьома мовами. Порядок усюди: українська, англійська, чеська.</summary>
+/// <summary>Усі написи програми трьома мовами. У списках: англійська, чеська, українська; аргументи P: українська, англійська, чеська.</summary>
 public static class Texts
 {
-    public static readonly (string Code, string Name)[] All = [("uk", "Українська"), ("en", "English"), ("cs", "Čeština")];
+    public static readonly (string Code, string Name)[] All = [("en", "English"), ("cs", "Čeština"), ("uk", "Українська")];
 
     public static string Current { get; private set; } = "uk";
     public static event Action? Changed;

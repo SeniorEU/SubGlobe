@@ -1,5 +1,5 @@
 ; Інсталятор для поточного користувача, без прав адміністратора.
-#define AppVersion "1.3.0"
+#define AppVersion "1.3.1"
 
 [Setup]
 AppId={{6B0E5B0C-7C0E-4C0A-9B59-5D2A1F3C8E47}
@@ -25,9 +25,9 @@ WizardStyle=modern
 ShowLanguageDialog=auto
 
 [Languages]
-Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "cs"; MessagesFile: "compiler:Languages\Czech.isl"
+Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 
 [CustomMessages]
 uk.DeleteData=Видалити також завантажені моделі (близько 800 МБ) і налаштування?%n%nЯкщо залишити, після повторного встановлення їх не доведеться завантажувати знову.
