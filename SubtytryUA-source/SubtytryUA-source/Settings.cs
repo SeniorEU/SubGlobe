@@ -48,7 +48,10 @@ public static class Paths
     public static string Models => Path.Combine(Root, "models");
     public static string Asr => Path.Combine(Models, "parakeet-v3");
     public static string Vad => Path.Combine(Models, "silero_vad.onnx");
-    public static string Node => Path.Combine(Root, OperatingSystem.IsWindows() ? "node.exe" : "node");
+    /// <summary>У пакеті з Microsoft Store рушій лежить поруч із програмою, інакше завантажується до Root.</summary>
+    public static readonly string Node = File.Exists(Path.Combine(AppContext.BaseDirectory, "engine", "node.exe"))
+        ? Path.Combine(AppContext.BaseDirectory, "engine", "node.exe")
+        : Path.Combine(Root, OperatingSystem.IsWindows() ? "node.exe" : "node");
     public static string Pair(string pair) => Path.Combine(Models, "mt", pair);
     public static string Transcripts
     {

@@ -59,3 +59,7 @@ Kliknutím na ikonu u hodin okno skryjete nebo zobrazíte, pravým tlačítkem t
 ## Компоненти
 
 NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0), sherpa-onnx (Apache 2.0), Silero VAD (MIT), Bergamot Translator (MPL 2.0) і моделі Mozilla Firefox Translations, Avalonia, NAudio, SharpZipLib (MIT), Node.js.
+
+## Microsoft Store
+
+`build-msix.ps1` збирає непідписаний пакет MSIX у `dist` (потрібен Windows SDK). Значення `-Name`, `-Publisher` і `-PublisherName` беруться з Partner Center, розділ Product identity. Політика приватності: [PRIVACY.md](PRIVACY.md).

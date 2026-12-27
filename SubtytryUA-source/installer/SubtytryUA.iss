@@ -1,5 +1,5 @@
 ; Інсталятор для поточного користувача, без прав адміністратора.
-#define AppVersion "1.2.0"
+#define AppVersion "1.2.1"
 
 [Setup]
 AppId={{6B0E5B0C-7C0E-4C0A-9B59-5D2A1F3C8E47}
