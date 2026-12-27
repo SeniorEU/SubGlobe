@@ -31,3 +31,7 @@ nenahrává. Text se ukládá, jen pokud tuto možnost zapnete.
 POTÍŽE
 Protokol chyb: %LocalAppData%\SubtytryUA\log.txt
 Odinstalace: Nastavení Windows, Aplikace, Nainstalované aplikace.
+
+POUŽITÉ KOMPONENTY
+NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0), sherpa-onnx (Apache 2.0), Silero VAD (MIT),
+Bergamot Translator (MPL 2.0) a modely Mozilla Firefox Translations (MPL 2.0).

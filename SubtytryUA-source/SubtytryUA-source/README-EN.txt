@@ -31,3 +31,7 @@ is not recorded. Text is saved only if you turn that option on.
 TROUBLESHOOTING
 Error log: %LocalAppData%\SubtytryUA\log.txt
 To uninstall: Windows Settings, Apps, Installed apps.
+
+THIRD-PARTY COMPONENTS
+NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0), sherpa-onnx (Apache 2.0), Silero VAD (MIT),
+Bergamot Translator (MPL 2.0) and Mozilla Firefox Translations models (MPL 2.0).

@@ -1,6 +1,6 @@
 # Microsoft Store: тексти для сторінки програми
 
-Назва: **SubGlobe** · Категорія: Utilities & tools · Ціна: безкоштовно
+Назва: **SubGlobe** · Категорія: Utilities & tools · Ціна: 0,99 € одноразово
 Політика приватності: https://github.com/SeniorEU/SubtytryUA/blob/main/PRIVACY.md
 Сайт і підтримка: https://github.com/SeniorEU/SubtytryUA
 
