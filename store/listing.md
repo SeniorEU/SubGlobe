@@ -1,8 +1,8 @@
 # Microsoft Store: тексти для сторінки програми
 
 Назва: **SubGlobe** · Категорія: Utilities & tools · Ціна: безкоштовно
-Політика приватності: https://github.com/SeniorEU/SubtytryUA/blob/main/PRIVACY.md
-Сайт і підтримка: https://github.com/SeniorEU/SubtytryUA
+Політика приватності: https://github.com/SeniorEU/SubGlobe/blob/main/PRIVACY.md
+Сайт і підтримка: https://github.com/SeniorEU/SubGlobe
 
 ## English (en-US)
 

@@ -1,6 +1,6 @@
 # SubGlobe
 
-Live subtitles for Windows. Up to version 1.2.0 the app was called «Субтитри UA» / Subtytry UA. Do verze 1.2.0 se aplikace jmenovala Subtytry UA. До версії 1.2.0 програма називалася «Субтитри UA».
+**Understand calls and videos in another language, right on your computer.** SubGlobe listens to what your Windows PC plays, such as WhatsApp, Telegram, Viber or Teams calls, videos, streams and lectures, and shows the translation as live subtitles in English, Czech or Ukrainian. Nothing you hear or read is sent anywhere.
 
 [English](#english) · [Čeština](#čeština) · [Українська](#українська)
 
@@ -8,7 +8,16 @@ Live subtitles for Windows. Up to version 1.2.0 the app was called «Субти�
 
 ## English
 
-An app for Windows 10/11 (x64) that listens to your computer's audio, recognizes speech and shows live subtitles in English, Czech or Ukrainian on top of other windows. Everything runs locally; audio is not sent anywhere.
+SubGlobe translates speech on the fly, while you listen:
+
+- **Calls:** WhatsApp, Telegram, Viber, Teams and other apps on your computer. It hears the other person; your own voice is included only if you turn on the microphone.
+- **Videos and more:** films, YouTube, streams, lectures, anything that plays sound.
+- **Your language:** subtitles in English, Czech or Ukrainian on top of other windows, from 24 spoken languages.
+- **Private:** recognition and translation run only on your computer. Audio, text and translations are never sent anywhere. The internet is needed only to download the models.
+
+Translation is automatic and can contain mistakes.
+
+### Install
 
 1. Download `SubtytryUA-Setup.exe` from **Releases** and run it. No administrator rights are needed. The app is not digitally signed, so Windows may show a warning: choose "More info", then "Run anyway".
 2. Open "SubGlobe" from the desktop and click "Download". The models (up to 600 MB) are downloaded once.
@@ -18,7 +27,16 @@ Click the tray icon to hide or show the window; right-click it to turn subtitles
 
 ## Čeština
 
-Aplikace pro Windows 10/11 (x64), která poslouchá zvuk počítače, rozpoznává řeč a zobrazuje živé titulky v angličtině, češtině nebo ukrajinštině nad ostatními okny. Vše běží ve vašem počítači, zvuk se nikam neposílá.
+**Rozumějte hovorům a videím v cizím jazyce přímo ve svém počítači.** SubGlobe překládá řeč za běhu, zatímco posloucháte:
+
+- **Hovory:** WhatsApp, Telegram, Viber, Teams a další aplikace v počítači. Slyší druhou osobu; váš hlas zahrne, jen když zapnete mikrofon.
+- **Videa a další:** filmy, YouTube, streamy, přednášky, vše, co vydává zvuk.
+- **Váš jazyk:** titulky v angličtině, češtině nebo ukrajinštině nad ostatními okny, z 24 jazyků řeči.
+- **Soukromí:** rozpoznávání i překlad běží jen ve vašem počítači. Zvuk, text ani překlady se nikam neposílají. Internet je potřeba jen ke stažení modelů.
+
+Překlad je automatický a může obsahovat chyby.
+
+### Instalace
 
 1. V části **Releases** stáhněte `SubtytryUA-Setup.exe` a spusťte jej. Práva správce nejsou potřeba. Aplikace nemá digitální podpis, proto může systém Windows zobrazit varování: zvolte „Další informace“ a potom „Přesto spustit“.
 2. Otevřete „SubGlobe“ z plochy a klikněte na „Stáhnout“. Modely (až 600 MB) se stahují jen jednou.
@@ -28,7 +46,14 @@ Kliknutím na ikonu u hodin okno skryjete nebo zobrazíte, pravým tlačítkem t
 
 ## Українська
 
-Програма для Windows 10/11 (x64), яка слухає звук комп'ютера, розпізнає мовлення і показує субтитри англійською, чеською або українською поверх інших вікон. Інтерфейс теж є цими трьома мовами. Розпізнавання і переклад працюють локально, звук нікуди не надсилається.
+**Розумійте дзвінки та відео іншою мовою просто на своєму комп'ютері.** SubGlobe перекладає мовлення на льоту, поки ви слухаєте:
+
+- **Дзвінки:** WhatsApp, Telegram, Viber, Teams та інші програми на комп'ютері. Програма чує співрозмовника, а ваш голос додає, лише якщо ввімкнути мікрофон.
+- **Відео та інше:** фільми, YouTube, трансляції, лекції, усе, що має звук.
+- **Ваша мова:** субтитри англійською, чеською або українською поверх інших вікон, із 24 мов мовлення.
+- **Приватність:** розпізнавання і переклад працюють лише на вашому комп'ютері. Звук, текст і переклад нікуди не надсилаються. Інтернет потрібен лише для завантаження моделей.
+
+Переклад автоматичний і може містити помилки.
 
 ### Встановлення
 
@@ -63,3 +88,7 @@ The installer appears in `dist`.
 ## Components
 
 NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0), sherpa-onnx (Apache 2.0), Silero VAD (MIT), Bergamot Translator (MPL 2.0), Mozilla Firefox Translations models (MPL 2.0), Avalonia, NAudio, SharpZipLib (MIT), Node.js.
+
+## Former name
+
+Up to version 1.2.0 the app was called Subtytry UA / «Субтитри UA». The installer file is still named `SubtytryUA-Setup.exe`.

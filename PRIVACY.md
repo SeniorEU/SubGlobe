@@ -11,7 +11,7 @@ SubGlobe (formerly Subtytry UA / Субтитри UA) · 27.12.2026
 - **No tracking.** There are no accounts, ads, analytics or telemetry. The developer receives no data about you, so there is nothing to share with third parties.
 - **Deleting data.** Uninstalling the Store version removes its models and settings. The version from GitHub asks whether to remove them.
 
-Questions: [open an issue](https://github.com/SeniorEU/SubtytryUA/issues).
+Questions: [open an issue](https://github.com/SeniorEU/SubGlobe/issues).
 
 ## Čeština
 
@@ -22,7 +22,7 @@ Questions: [open an issue](https://github.com/SeniorEU/SubtytryUA/issues).
 - **Bez sledování.** Žádné účty, reklamy, analytika ani telemetrie. Vývojář o vás nedostává žádné údaje, nemá tedy co předávat třetím stranám.
 - **Smazání dat.** Odinstalováním verze z Microsoft Store se odstraní její modely i nastavení. Verze z GitHubu se zeptá, zda je odstranit.
 
-Dotazy: [založte issue](https://github.com/SeniorEU/SubtytryUA/issues).
+Dotazy: [založte issue](https://github.com/SeniorEU/SubGlobe/issues).
 
 ## Українська
 
@@ -33,4 +33,4 @@ Dotazy: [založte issue](https://github.com/SeniorEU/SubtytryUA/issues).
 - **Без стеження.** Немає облікових записів, реклами, аналітики чи телеметрії. Розробник не отримує даних про вас, тому передавати третім сторонам нічого.
 - **Видалення даних.** Видалення версії з Microsoft Store прибирає її моделі та налаштування. Версія з GitHub запитує, чи їх видалити.
 
-Питання: [створіть звернення](https://github.com/SeniorEU/SubtytryUA/issues).
+Питання: [створіть звернення](https://github.com/SeniorEU/SubGlobe/issues).
