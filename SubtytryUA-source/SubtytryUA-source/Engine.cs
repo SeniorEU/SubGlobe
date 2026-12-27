@@ -5,7 +5,7 @@ using SherpaOnnx;
 namespace SubtytryUA;
 
 /// <param name="Final">false: чорновий варіант фрази, яку ще вимовляють.</param>
-public record Subtitle(int Channel, string Original, string Ukrainian, bool Final);
+public record Subtitle(int Channel, string Original, string Translation, bool Final);
 
 /// <summary>Звук 16 кГц моно -> виявлення мовлення -> розпізнавання -> переклад.</summary>
 public sealed class Engine : IDisposable
@@ -38,7 +38,7 @@ public sealed class Engine : IDisposable
         public int SinceDraft;
     }
 
-    public Engine(string language, Action<Subtitle> output, Action<Exception> failed)
+    public Engine(string language, string target, Action<Subtitle> output, Action<Exception> failed)
     {
         _output = output;
         _failed = failed;
@@ -51,7 +51,7 @@ public sealed class Engine : IDisposable
         c.ModelConfig.NumThreads = Math.Clamp(Environment.ProcessorCount / 2, 1, 6);
         c.DecodingMethod = "greedy_search";
         _asr = new OfflineRecognizer(c);
-        try { _translator = new Translator(language); }
+        try { _translator = new Translator(language, target); }
         catch { _asr.Dispose(); throw; }
         _thread = new Thread(Run) { IsBackground = true, Name = "engine" };
         _thread.Start();

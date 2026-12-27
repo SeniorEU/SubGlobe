@@ -11,27 +11,28 @@ public sealed class Tray
     readonly WindowIcon _off = LoadIcon("app-off.ico");
     readonly NativeMenuItem _power = new();
     readonly NativeMenuItem _window = new();
+    readonly NativeMenuItem _settings = new();
+    readonly NativeMenuItem _exit = new();
     readonly TrayIcon _icon;
 
     public Tray(Application app, OverlayWindow overlay)
     {
         _overlay = overlay;
-        var settings = new NativeMenuItem("Налаштування");
-        var exit = new NativeMenuItem("Вийти");
         _power.Click += (_, _) => overlay.SetPower(overlay.Paused);
         _window.Click += (_, _) => ToggleWindow();
-        settings.Click += (_, _) => { overlay.ShowFromTray(); overlay.OpenSettings(); };
-        exit.Click += (_, _) => overlay.Close();
+        _settings.Click += (_, _) => { overlay.ShowFromTray(); overlay.OpenSettings(); };
+        _exit.Click += (_, _) => overlay.Close();
 
         _icon = new TrayIcon
         {
             Menu = new NativeMenu
             {
-                Items = { _power, _window, new NativeMenuItemSeparator(), settings, new NativeMenuItemSeparator(), exit },
+                Items = { _power, _window, new NativeMenuItemSeparator(), _settings, new NativeMenuItemSeparator(), _exit },
             },
         };
         _icon.Clicked += (_, _) => ToggleWindow();
         overlay.StateChanged += Update;
+        Texts.Changed += Update;
         Update();
         TrayIcon.SetIcons(app, [_icon]);
     }
@@ -44,10 +45,12 @@ public sealed class Tray
 
     void Update()
     {
-        _power.Header = _overlay.Paused ? "Увімкнути субтитри" : "Вимкнути субтитри";
-        _window.Header = _overlay.InTray ? "Показати вікно" : "Згорнути в трей";
+        _power.Header = _overlay.Paused ? Texts.TurnOn : Texts.TurnOff;
+        _window.Header = _overlay.InTray ? Texts.ShowWindow : Texts.ToTray;
+        _settings.Header = Texts.Settings;
+        _exit.Header = Texts.Exit;
         _icon.Icon = _overlay.Paused ? _off : _on;
-        _icon.ToolTipText = _overlay.Paused ? "Субтитри UA: вимкнено" : "Субтитри UA: увімкнено";
+        _icon.ToolTipText = _overlay.Paused ? Texts.TipOff : Texts.TipOn;
     }
 
     public static WindowIcon LoadIcon(string name)

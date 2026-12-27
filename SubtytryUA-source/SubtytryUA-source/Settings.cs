@@ -4,7 +4,12 @@ namespace SubtytryUA;
 
 public sealed class Settings
 {
+    /// <summary>Мова програми.</summary>
+    public string Ui { get; set; } = "uk";
+    /// <summary>Мова, якою говорять.</summary>
     public string Language { get; set; } = "en";
+    /// <summary>Мова субтитрів.</summary>
+    public string Target { get; set; } = "uk";
     /// <summary>"auto" або ідентифікатор пристрою відтворення.</summary>
     public string Device { get; set; } = "auto";
     public bool UseMicrophone { get; set; }
@@ -21,8 +26,11 @@ public sealed class Settings
 
     public static Settings Load()
     {
-        try { return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) ?? new(); }
-        catch (Exception) { return new(); }
+        try { if (JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) is { } saved) return saved; }
+        catch (Exception) { }
+        // Перший запуск: мова Windows.
+        var system = Texts.System();
+        return new() { Ui = system, Target = system };
     }
 
     public void Save()
@@ -42,8 +50,16 @@ public static class Paths
     public static string Vad => Path.Combine(Models, "silero_vad.onnx");
     public static string Node => Path.Combine(Root, OperatingSystem.IsWindows() ? "node.exe" : "node");
     public static string Pair(string pair) => Path.Combine(Models, "mt", pair);
-    public static string Transcripts => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Субтитри UA");
+    public static string Transcripts
+    {
+        get
+        {
+            var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            var ukrainian = Path.Combine(documents, "Субтитри UA");
+            // Хто вже має українську папку, у того текст і далі збирається в одному місці.
+            return Texts.Current == "uk" || Directory.Exists(ukrainian) ? ukrainian : Path.Combine(documents, "Subtytry UA");
+        }
+    }
 }
 
 public static class Log
@@ -68,21 +84,19 @@ public static class Log
 public static class Languages
 {
     /// <summary>Мови, які розпізнає Parakeet v3 і для яких є моделі перекладу.</summary>
-    public static readonly (string Code, string Name)[] All =
+    public static readonly string[] All =
     [
-        ("en", "Англійська"), ("cs", "Чеська"), ("sk", "Словацька"), ("de", "Німецька"), ("pl", "Польська"),
-        ("fr", "Французька"), ("es", "Іспанська"), ("it", "Італійська"), ("pt", "Португальська"),
-        ("nl", "Нідерландська"), ("ro", "Румунська"), ("hu", "Угорська"), ("bg", "Болгарська"),
-        ("hr", "Хорватська"), ("sl", "Словенська"), ("da", "Данська"), ("sv", "Шведська"), ("fi", "Фінська"),
-        ("et", "Естонська"), ("lv", "Латиська"), ("lt", "Литовська"), ("el", "Грецька"), ("ru", "Російська"),
-        ("uk", "Українська (без перекладу)"),
+        "en", "cs", "uk", "sk", "de", "pl", "fr", "es", "it", "pt", "nl", "ro", "hu", "bg",
+        "hr", "sl", "da", "sv", "fi", "et", "lv", "lt", "el", "ru",
     ];
 
-    /// <summary>Ланцюжок моделей: з англійської напряму, з решти мов через англійську.</summary>
-    public static string[] Chain(string code) => code switch
-    {
-        "uk" => [],
-        "en" => ["en-uk"],
-        _ => [code + "-en", "en-uk"],
-    };
+    /// <summary>Мови, якими можна показувати субтитри.</summary>
+    public static readonly string[] Targets = ["uk", "en", "cs"];
+
+    /// <summary>Ланцюжок моделей: якщо жодна з мов не англійська, переклад іде через неї.</summary>
+    public static string[] Chain(string from, string to) =>
+        from == to ? []
+        : from == "en" ? ["en-" + to]
+        : to == "en" ? [from + "-en"]
+        : [from + "-en", "en-" + to];
 }

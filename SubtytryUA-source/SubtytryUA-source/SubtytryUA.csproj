@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>SubtytryUA</AssemblyName>
     <RootNamespace>SubtytryUA</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Product>Субтитри UA</Product>
     <AssemblyTitle>Субтитри UA</AssemblyTitle>
@@ -29,6 +29,6 @@
     <EmbeddedResource Include="app-off.ico" LogicalName="app-off.ico" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ПРОЧИТАЙ.txt;engine/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="ПРОЧИТАЙ.txt;README-EN.txt;README-CS.txt;engine/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -27,6 +27,10 @@ public sealed class OverlayWindow : Window
     readonly TextBlock _status = new()
         { FontSize = 13, Foreground = Brushes.Silver, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     readonly Button _pause;
+    readonly Button _gear;
+    readonly Button _hide;
+    readonly Button _close;
+    Action? _prompt;
     readonly Button _action = new() { IsVisible = false, HorizontalAlignment = HorizontalAlignment.Center, FontSize = 16, Padding = new Thickness(20, 8) };
     readonly Dictionary<int, Control> _drafts = [];
     readonly SemaphoreSlim _switching = new(1, 1);
@@ -48,7 +52,7 @@ public sealed class OverlayWindow : Window
 
     public OverlayWindow()
     {
-        Title = "Субтитри UA";
+        Texts.Use(Config.Ui);
         Icon = Tray.LoadIcon("app.ico");
         SystemDecorations = SystemDecorations.None;
         Topmost = true;
@@ -59,16 +63,16 @@ public sealed class OverlayWindow : Window
         Width = Config.Width;
         Height = Config.Height;
 
-        _pause = IconButton("⏸", "Пауза", TogglePause);
+        _pause = IconButton("⏸", TogglePause);
+        _gear = IconButton("⚙", OpenSettings);
+        _hide = IconButton("—", HideToTray);
+        _close = IconButton("✕", Close);
         var buttons = new StackPanel
         {
             Orientation = Orientation.Horizontal, Spacing = 4,
             Children =
             {
-                _pause,
-                IconButton("⚙", "Налаштування", OpenSettings),
-                IconButton("—", "Згорнути в трей", HideToTray),
-                IconButton("✕", "Закрити програму", Close),
+                _pause, _gear, _hide, _close,
             },
         };
         var bar = new DockPanel { Height = 30, LastChildFill = true };
@@ -99,6 +103,8 @@ public sealed class OverlayWindow : Window
         _action.Click += (_, _) => { _action.IsVisible = false; Restart(download: true); };
         _tick.Tick += (_, _) => Tick();
         ApplyLook();
+        ApplyTexts();
+        Texts.Changed += ApplyTexts;
         Opened += (_, _) =>
         {
             Place();
@@ -112,16 +118,34 @@ public sealed class OverlayWindow : Window
         Closing += OnClosing;
     }
 
-    static Button IconButton(string icon, string tip, Action click)
+    static Button IconButton(string icon, Action click)
     {
         var b = new Button
         {
             Content = icon, FontSize = 14, Width = 32, Height = 28, Padding = new Thickness(0), Background = Brushes.Transparent,
             HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
         };
-        ToolTip.SetTip(b, tip);
         b.Click += (_, _) => click();
         return b;
+    }
+
+    void ApplyTexts()
+    {
+        Title = Texts.Title;
+        ToolTip.SetTip(_pause, _paused ? Texts.Resume : Texts.Pause);
+        ToolTip.SetTip(_gear, Texts.Settings);
+        ToolTip.SetTip(_hide, Texts.ToTray);
+        ToolTip.SetTip(_close, Texts.CloseApp);
+        if (_action.IsVisible) _prompt?.Invoke();
+        Tick();
+    }
+
+    /// <summary>Показує повідомлення з кнопкою. Після зміни мови програми воно перекладається.</summary>
+    void Prompt(Func<string> status, Func<string> action)
+    {
+        _prompt = () => (_status.Text, _action.Content) = (status(), action());
+        _prompt();
+        _action.IsVisible = true;
     }
 
     void Place()
@@ -151,10 +175,10 @@ public sealed class OverlayWindow : Window
     void Style(StackPanel line)
     {
         var original = (TextBlock)line.Children[0];
-        var ukrainian = (TextBlock)line.Children[1];
-        original.IsVisible = Config.ShowOriginal && original.Text != ukrainian.Text;
+        var translation = (TextBlock)line.Children[1];
+        original.IsVisible = Config.ShowOriginal && original.Text != translation.Text;
         original.FontSize = Math.Max(12, Config.FontSize * 0.58);
-        ukrainian.FontSize = Config.FontSize;
+        translation.FontSize = Config.FontSize;
     }
 
     /// <summary>Перезапускає обробку з поточними налаштуваннями.</summary>
@@ -167,21 +191,19 @@ public sealed class OverlayWindow : Window
         {
             _running = false;
             await StopAsync();
-            var language = Config.Language;
-            if (!Downloader.Ready(language))
+            var (language, target) = (Config.Language, Config.Target);
+            if (!Downloader.Ready(language, target))
             {
                 if (!download)
                 {
-                    _status.Text = "Потрібно один раз завантажити моделі (до 600 МБ). Далі інтернет не потрібен.";
-                    _action.Content = "Завантажити";
-                    _action.IsVisible = true;
+                    Prompt(() => Downloader.AsrReady ? Texts.NeedPair : Texts.NeedAllModels, () => Texts.Download);
                     return;
                 }
-                await Task.Run(() => Downloader.EnsureAsync(language, SetStatus, cancel.Token));
+                await Task.Run(() => Downloader.EnsureAsync(language, target, SetStatus, cancel.Token));
             }
             _action.IsVisible = false;
-            SetStatus("Завантажую моделі в пам'ять…");
-            _engine = await Task.Run(() => new Engine(language, s => Dispatcher.UIThread.Post(() => Show(s)), Failed));
+            SetStatus(Texts.LoadingModels);
+            _engine = await Task.Run(() => new Engine(language, target, s => Dispatcher.UIThread.Post(() => Show(s)), Failed));
             if (!_paused) StartAudio();
             _running = true;
             Tick();
@@ -215,9 +237,7 @@ public sealed class OverlayWindow : Window
         Dispatcher.UIThread.Post(() =>
         {
             _running = false;
-            _status.Text = "Помилка: " + e.Message;
-            _action.Content = "Спробувати ще раз";
-            _action.IsVisible = true;
+            Prompt(() => Texts.Error(e.Message), () => Texts.TryAgain);
         });
     }
 
@@ -227,18 +247,19 @@ public sealed class OverlayWindow : Window
     {
         KeepOnTop();
         if (!_running || _engine is null) return;
-        var name = Languages.All.First(l => l.Code == Config.Language).Name;
-        _status.Text = _paused ? "Пауза"
+        var name = Config.Language == Config.Target ? Texts.Language(Config.Language)
+            : $"{Texts.Language(Config.Language)} → {Texts.Language(Config.Target)}";
+        _status.Text = _paused ? Texts.Paused
             : _audioProblem ?? (_engine.Backlog > 4
-                ? $"{name} · процесор не встигає, відставання {_engine.Backlog:0} с"
-                : $"{name} · слухаю звук комп'ютера");
+                ? $"{name} · {Texts.Behind(_engine.Backlog)}"
+                : $"{name} · {Texts.Listening}");
     }
 
     void TogglePause()
     {
         _paused = !_paused;
         _pause.Content = _paused ? "▶" : "⏸";
-        ToolTip.SetTip(_pause, _paused ? "Продовжити" : "Пауза");
+        ToolTip.SetTip(_pause, _paused ? Texts.Resume : Texts.Pause);
         if (_running)
         {
             var audio = _audio;
@@ -294,7 +315,7 @@ public sealed class OverlayWindow : Window
         if (_engine is null) return;
         var follow = _scroll.Offset.Y >= _scroll.Extent.Height - _scroll.Viewport.Height - 40;
         if (_drafts.Remove(s.Channel, out var old)) _lines.Children.Remove(old);
-        if (s.Ukrainian.Length > 0)
+        if (s.Translation.Length > 0)
         {
             var line = new StackPanel
             {
@@ -303,7 +324,7 @@ public sealed class OverlayWindow : Window
                     new TextBlock { Text = s.Original, TextWrapping = TextWrapping.Wrap, Foreground = Brushes.DarkGray },
                     new TextBlock
                     {
-                        Text = s.Ukrainian, TextWrapping = TextWrapping.Wrap,
+                        Text = s.Translation, TextWrapping = TextWrapping.Wrap,
                         Foreground = s.Final ? Brushes.White : new SolidColorBrush(Color.FromRgb(255, 224, 130)),
                     },
                 },
@@ -324,7 +345,7 @@ public sealed class OverlayWindow : Window
         {
             Directory.CreateDirectory(Paths.Transcripts);
             File.AppendAllText(Path.Combine(Paths.Transcripts, $"{DateTime.Now:yyyy-MM-dd}.txt"),
-                $"[{DateTime.Now:HH:mm:ss}] {s.Ukrainian}{Environment.NewLine}           {s.Original}{Environment.NewLine}");
+                $"[{DateTime.Now:HH:mm:ss}] {s.Translation}{Environment.NewLine}           {s.Original}{Environment.NewLine}");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { Log.Write("transcript: " + e.Message); }
     }

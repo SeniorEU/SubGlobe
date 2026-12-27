@@ -39,12 +39,14 @@ public static class Program
     {
         var at = Array.IndexOf(args, "--lang");
         var language = at >= 0 ? args[at + 1] : "en";
-        Downloader.EnsureAsync(language, s => Console.Error.WriteLine(s), default).GetAwaiter().GetResult();
+        var to = Array.IndexOf(args, "--to");
+        var target = to >= 0 ? args[to + 1] : "uk";
+        Downloader.EnsureAsync(language, target, s => Console.Error.WriteLine(s), default).GetAwaiter().GetResult();
         if (TestFile is null) return 0;
         var clock = new System.Diagnostics.Stopwatch();
         Engine? engine = null;
-        engine = new Engine(language,
-            s => Console.WriteLine($"{clock.Elapsed.TotalSeconds,6:0.0}с черга {engine!.Backlog:0.0}с {(s.Final ? "ФРАЗА  " : "чернетка")} {s.Original}\n{"",22}{s.Ukrainian}"),
+        engine = new Engine(language, target,
+            s => Console.WriteLine($"{clock.Elapsed.TotalSeconds,6:0.0}с черга {engine!.Backlog:0.0}с {(s.Final ? "ФРАЗА  " : "чернетка")} {s.Original}\n{"",22}{s.Translation}"),
             e => Console.Error.WriteLine(e));
         clock.Start();
         var file = new FileAudio(TestFile, engine.Feed);

@@ -82,7 +82,7 @@ function start() {
     input.push_back(text);
     options.push_back({ alignment: false, html: false, qualityScores: false });
     const chain = pairs.map((p) => {
-      if (!models.has(p)) throw new Error('Модель не завантажено: ' + p);
+      if (!models.has(p)) throw new Error('Model is not loaded: ' + p);
       return models.get(p);
     });
     const out = chain.length > 1

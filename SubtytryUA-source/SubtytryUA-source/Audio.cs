@@ -68,7 +68,7 @@ public sealed class WindowsAudio : IAudioInput
                 _taps[id].Dispose();
                 _taps.Remove(id);
             }
-            string? error = wanted.Count == 0 ? "Не знайдено пристрою відтворення звуку" : null;
+            string? error = wanted.Count == 0 ? Texts.NoDevice : null;
             foreach (var (id, (device, mic)) in wanted)
             {
                 if (_taps.ContainsKey(id)) continue;
@@ -80,12 +80,12 @@ public sealed class WindowsAudio : IAudioInput
                 catch (Exception e)
                 {
                     Log.Write($"audio {device.FriendlyName}: {e}");
-                    error = $"Не вдалося слухати «{device.FriendlyName}»";
+                    error = Texts.CannotListen(device.FriendlyName);
                 }
             }
             _problem(_taps.Count == 0 ? error : null);
         }
-        catch (Exception e) { Log.Write("audio: " + e); _problem("Помилка доступу до звуку Windows"); }
+        catch (Exception e) { Log.Write("audio: " + e); _problem(Texts.AudioAccess); }
         finally { Monitor.Exit(_gate); }
     }
 

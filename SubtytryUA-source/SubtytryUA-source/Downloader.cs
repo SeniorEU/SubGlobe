@@ -23,20 +23,20 @@ public static class Downloader
     static readonly string[] AsrFiles =
         ["encoder.int8.onnx", "encoder.int8.weights", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt"];
 
-    static bool AsrReady => File.Exists(Path.Combine(Paths.Asr, "ready"));
+    public static bool AsrReady => File.Exists(Path.Combine(Paths.Asr, "ready"));
     static bool PairReady(string pair) => File.Exists(Path.Combine(Paths.Pair(pair), "ready"));
 
-    public static bool Ready(string language) =>
-        AsrReady && File.Exists(Paths.Vad) && File.Exists(Paths.Node) && Languages.Chain(language).All(PairReady);
+    public static bool Ready(string language, string target) =>
+        AsrReady && File.Exists(Paths.Vad) && File.Exists(Paths.Node) && Languages.Chain(language, target).All(PairReady);
 
-    public static async Task EnsureAsync(string language, Action<string> status, CancellationToken ct)
+    public static async Task EnsureAsync(string language, string target, Action<string> status, CancellationToken ct)
     {
         Directory.CreateDirectory(Paths.Models);
         if (!File.Exists(Paths.Vad))
-            await FetchAsync(VadUrl, Paths.Vad, VadHash, "Визначення мовлення", status, ct);
+            await FetchAsync(VadUrl, Paths.Vad, VadHash, Texts.PartVad, status, ct);
         if (!File.Exists(Paths.Node))
-            await FetchAsync(NodeUrl, Paths.Node, NodeHash, "Рушій перекладу", status, ct);
-        foreach (var pair in Languages.Chain(language))
+            await FetchAsync(NodeUrl, Paths.Node, NodeHash, Texts.PartNode, status, ct);
+        foreach (var pair in Languages.Chain(language, target))
             if (!PairReady(pair)) await FetchPairAsync(pair, status, ct);
         if (!AsrReady) await FetchAsrAsync(status, ct);
     }
@@ -45,8 +45,8 @@ public static class Downloader
     {
         var archive = Path.Combine(Paths.Models, "asr.tar.bz2");
         if (!File.Exists(archive))
-            await FetchAsync(AsrUrl, archive, AsrHash, "Модель розпізнавання", status, ct);
-        status("Розпаковую модель розпізнавання (1–3 хвилини)…");
+            await FetchAsync(AsrUrl, archive, AsrHash, Texts.PartAsr, status, ct);
+        status(Texts.Unpacking);
         Directory.CreateDirectory(Paths.Asr);
         await Task.Run(() =>
         {
@@ -65,14 +65,14 @@ public static class Downloader
             }
         }, ct);
         foreach (var f in AsrFiles)
-            if (!File.Exists(Path.Combine(Paths.Asr, f))) throw new IOException("В архіві моделі немає файлу " + f);
+            if (!File.Exists(Path.Combine(Paths.Asr, f))) throw new IOException(Texts.MissingFile(f));
         File.WriteAllText(Path.Combine(Paths.Asr, "ready"), "");
         File.Delete(archive);
     }
 
     static async Task FetchPairAsync(string pair, Action<string> status, CancellationToken ct)
     {
-        status($"Модель перекладу {pair}…");
+        status(Texts.PartPair(pair) + "…");
         using var doc = JsonDocument.Parse(await Http.GetStringAsync(MtIndex, ct));
         var baseUrl = doc.RootElement.GetProperty("baseUrl").GetString();
         var variants = doc.RootElement.GetProperty("models").GetProperty(pair).EnumerateArray().ToList();
@@ -85,7 +85,7 @@ public static class Downloader
             var target = Path.Combine(dir, f.Name);
             var packed = target + ".gz";
             await FetchAsync($"{baseUrl}/{f.Value.GetProperty("path").GetString()}", packed, null,
-                $"Модель перекладу {pair}", status, ct);
+                Texts.PartPair(pair), status, ct);
             await using (var gz = new GZipStream(File.OpenRead(packed), CompressionMode.Decompress))
             await using (var output = File.Create(target))
                 await gz.CopyToAsync(output, ct);
@@ -127,12 +127,10 @@ public static class Downloader
                         if (DateTime.UtcNow - shown > TimeSpan.FromMilliseconds(300))
                         {
                             shown = DateTime.UtcNow;
-                            status(total > 0
-                                ? $"{title}: {have / 1e6:0} з {total / 1e6:0} МБ"
-                                : $"{title}: {have / 1e6:0} МБ");
+                            status(Texts.Progress(title, have / 1e6, total / 1e6));
                         }
                     }
-                    if (total > 0 && have < total) throw new IOException("З'єднання обірвалося");
+                    if (total > 0 && have < total) throw new IOException(Texts.ConnectionLost);
                 }
                 if (hash is not null) Verify(part, hash);
                 File.Move(part, target, true);
@@ -141,7 +139,7 @@ public static class Downloader
             catch (Exception e) when (attempt < 5 && !ct.IsCancellationRequested)
             {
                 Log.Write($"download {url}: {e.Message}");
-                status($"{title}: повторна спроба {attempt + 1} з 5…");
+                status(Texts.Retry(title, attempt + 1));
                 await Task.Delay(TimeSpan.FromSeconds(2 * attempt), ct);
             }
         }
@@ -154,6 +152,6 @@ public static class Downloader
         if (actual == expected) return;
         stream.Close();
         File.Delete(file);
-        throw new IOException("Файл пошкоджено під час завантаження: " + Path.GetFileName(file));
+        throw new IOException(Texts.Corrupted(Path.GetFileName(file)));
     }
 }

@@ -11,9 +11,9 @@ public sealed class Translator : IDisposable
     readonly string[] _chain;
     int _id;
 
-    public Translator(string language)
+    public Translator(string language, string target)
     {
-        _chain = Languages.Chain(language);
+        _chain = Languages.Chain(language, target);
         var utf8 = new UTF8Encoding(false);
         _process = new Process
         {
@@ -53,7 +53,7 @@ public sealed class Translator : IDisposable
     {
         while (true)
         {
-            var line = _process.StandardOutput.ReadLine() ?? throw new IOException("Рушій перекладу зупинився");
+            var line = _process.StandardOutput.ReadLine() ?? throw new IOException(Texts.EngineStopped);
             using var doc = JsonDocument.Parse(line);
             var root = doc.RootElement;
             if (root.GetProperty("id").GetInt32() != id) continue;
